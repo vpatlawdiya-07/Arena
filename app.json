@@ -1,25 +1,57 @@
 {
   "expo": {
-    "name": "ironpulse-gym",
-    "slug": "ironpulse-gym",
+    "name": "Arena",
+    "slug": "arena",
+    "scheme": "arena",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#090D12",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.arena.gymmanager",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow Arena to scan member QR passes and capture admission photos.",
+        "NSPhotoLibraryUsageDescription": "Allow Arena to select member profile photos and ID proof images."
+      }
     },
     "android": {
+      "package": "com.arena.gymmanager",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#090D12",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
+      "permissions": [
+        "CAMERA"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Arena to scan member QR check-in passes."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Arena to select member photos and ID proofs.",
+          "cameraPermission": "Allow Arena to capture member photos and ID proofs."
+        }
+      ],
+      "expo-sharing"
+    ],
+    "experiments": {
+      "typedRoutes": false
     }
   }
 }
