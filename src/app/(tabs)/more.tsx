@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useGym } from '../../store/GymContext';
 import { colors, radius, spacing } from '../../theme';
 import { ActionButton, Card } from '../../components/UI';
+import { confirmAction } from '../../lib/alerts';
 
 export default function MoreScreen() {
   const { session, settings, plans, trainers, stats, isSupabaseReady, signOut } = useGym();
@@ -51,8 +52,13 @@ export default function MoreScreen() {
       route: '/plans',
     },
     {
-      title: 'Gym Settings & Cloud Sync',
-      subtitle: isSupabaseReady ? 'Supabase connected' : 'Local Demo Mode active',
+      title: 'Organization Settings & Cloud Sync',
+      subtitle:
+        session?.mode === 'supabase'
+          ? 'Arena Cloud connected'
+          : isSupabaseReady
+          ? 'Supabase ready • Demo active'
+          : 'Local Demo Mode active',
       icon: 'settings',
       color: colors.success,
       route: '/settings',
@@ -106,9 +112,18 @@ export default function MoreScreen() {
           label="Sign Out"
           icon="log-out-outline"
           variant="danger"
-          onPress={() => void signOut()}
+          onPress={() =>
+            confirmAction({
+              title: 'Sign Out',
+              message: 'Sign out of this Arena staff session?',
+              confirmLabel: 'Sign Out',
+              destructive: true,
+              onConfirm: () => signOut(),
+            })
+          }
           style={{ marginTop: spacing.xxl }}
         />
+        <Text style={styles.version}>Arena v1.0.0</Text>
       </ScrollView>
     </SafeAreaView>
   );
@@ -157,4 +172,11 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
   },
   badgeText: { color: colors.textInverse, fontSize: 11, fontWeight: '800' },
+  version: {
+    color: colors.textMuted,
+    fontSize: 11,
+    fontWeight: '600',
+    textAlign: 'center',
+    marginTop: spacing.lg,
+  },
 });
